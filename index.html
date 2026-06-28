@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Team Raíces del Alma</title>
+<meta name="theme-color" content="#5B3E8E">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiVGVhbSBSYVx1MDBlZGNlcyBkZWwgQWxtYSIsInNob3J0X25hbWUiOiJSYVx1MDBlZGNlcyBkZWwgQWxtYSIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjRjZGMEZDIiwidGhlbWVfY29sb3IiOiIjNUIzRThFIn0=">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235B3E8E'/%3E%3Cpath d='M32 12c0 10-8 12-8 22s8 12 8 18c0-6 8-8 8-18s-8-12-8-22z' fill='%23E7D9F7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F0FC;
+    --panel:#FFFFFF;
+    --panel-soft:#F0E6FB;
+    --violet-900:#2E1F4D;
+    --violet-700:#5B3E8E;
+    --violet-500:#8E6FC4;
+    --lilac-300:#D9C5F0;
+    --lilac-100:#ECE0FA;
+    --gold:#E3B65F;
+    --text:#2B2238;
+    --text-soft:#6B6080;
+    --good:#5FA776;
+    --shadow: 0 10px 30px rgba(91,62,142,0.16);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  html,body{
+    background:linear-gradient(180deg,#EFE3FB 0%, #F6F0FC 40%);
+    font-family:'Manrope', -apple-system, 'Segoe UI', sans-serif;
+    color:var(--text);
+    -webkit-tap-highlight-color:transparent;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces', serif;}
+  #app{
+    max-width:480px;
+    margin:0 auto;
+    min-height:100vh;
+    background:var(--bg);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    box-shadow: var(--shadow);
+  }
+  .topbar{
+    padding:22px 20px 16px;
+    background:linear-gradient(135deg, var(--violet-700), var(--violet-500));
+    color:#fff;
+    border-radius:0 0 26px 26px;
+    position:relative;
+    overflow:hidden;
+  }
+  .topbar::after{
+    content:"";
+    position:absolute; right:-30px; top:-40px;
+    width:160px;height:160px;border-radius:50%;
+    background:rgba(255,255,255,0.08);
+  }
+  .topbar .brand{display:flex;align-items:center;gap:10px;}
+  .brand svg{width:34px;height:34px;flex-shrink:0;}
+  .brand-name{font-size:20px;font-weight:700;line-height:1.1;font-family:'Fraunces',serif;}
+  .brand-sub{font-size:12.5px;opacity:0.85;margin-top:2px;}
+  .hello{margin-top:14px;font-size:14.5px;opacity:0.92;}
+  .hello b{font-weight:800;}
+  .banners{padding:0 16px;margin-top:-12px;display:flex;flex-direction:column;gap:8px;position:relative;z-index:2;}
+  .banner{
+    background:#fff;
+    border-left:5px solid var(--violet-500);
+    border-radius:14px;
+    padding:12px 14px;
+    box-shadow:var(--shadow);
+    font-size:13.5px;
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    animation:slideIn .35s ease;
+  }
+  .banner.alert{border-left-color:#D98E3D;}
+  .banner.team{border-left-color:#7A4FC4;}
+  .banner-icon{font-size:18px;line-height:1;}
+  .banner-text{flex:1;}
+  .banner-text strong{display:block;margin-bottom:2px;color:var(--violet-900);}
+  .banner-close{background:none;border:none;color:var(--text-soft);font-size:16px;cursor:pointer;padding:0 2px;}
+  @keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+  main{flex:1;padding:18px 16px 100px;}
+  .card{
+    background:var(--panel);
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+    margin-bottom:16px;
+  }
+  .card h2{margin:0 0 12px;font-size:16.5px;color:var(--violet-900);}
+  .muted{color:var(--text-soft);font-size:13px;}
+  .progress-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+  .progress-num{font-size:30px;font-weight:800;color:var(--violet-700);font-family:'Fraunces',serif;}
+  .progress-label{font-size:12.5px;color:var(--text-soft);}
+  .bar-track{height:14px;border-radius:8px;background:var(--lilac-100);overflow:hidden;}
+  .bar-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--violet-500),var(--violet-700));transition:width .5s ease;}
+  .progress-foot{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:var(--text-soft);}
+  .level-path{display:flex;flex-direction:column-reverse;gap:0;margin-top:4px;}
+  .lvl-node{display:flex;align-items:center;gap:12px;padding:9px 0;position:relative;}
+  .lvl-dot{width:16px;height:16px;border-radius:50%;background:var(--lilac-300);border:3px solid var(--lilac-100);flex-shrink:0;z-index:1;}
+  .lvl-node.done .lvl-dot{background:var(--violet-500);border-color:var(--lilac-300);}
+  .lvl-node.current .lvl-dot{background:var(--gold);border-color:#FBE9C6;box-shadow:0 0 0 4px rgba(227,182,95,0.25);}
+  .lvl-node:not(:last-child)::before{
+    content:"";position:absolute;left:7px;top:28px;bottom:-9px;width:2px;background:var(--lilac-300);
+  }
+  .lvl-node.done:not(:last-child)::before{background:var(--violet-500);}
+  .lvl-info{display:flex;flex-direction:column;}
+  .lvl-name{font-weight:700;font-size:14px;color:var(--violet-900);}
+  .lvl-meta{font-size:11.5px;color:var(--text-soft);}
+  .lvl-tag{margin-left:auto;font-size:11px;background:var(--lilac-100);color:var(--violet-700);padding:3px 9px;border-radius:20px;font-weight:700;}
+  .lvl-node.current .lvl-tag{background:var(--gold);color:#fff;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border:none;border-radius:14px;padding:12px 16px;font-weight:700;font-size:14px;
+    cursor:pointer;font-family:'Manrope',sans-serif;
+  }
+  .btn-primary{background:var(--violet-700);color:#fff;}
+  .btn-primary:active{background:var(--violet-900);}
+  .btn-soft{background:var(--lilac-100);color:var(--violet-700);}
+  .btn-outline{background:transparent;border:1.5px solid var(--lilac-300);color:var(--violet-700);}
+  .btn-block{width:100%;}
+  .btn-row{display:flex;gap:8px;}
+  .chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .chip{background:var(--lilac-100);color:var(--violet-700);border:none;border-radius:20px;padding:9px 16px;font-weight:700;font-size:13.5px;cursor:pointer;}
+  .chip:active{background:var(--lilac-300);}
+  .hist-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--lilac-100);font-size:13.5px;}
+  .hist-row:last-child{border-bottom:none;}
+  .hist-month{font-weight:700;color:var(--violet-900);}
+  .hist-growth.up{color:var(--good);font-weight:700;}
+  .hist-growth.down{color:#C45B5B;font-weight:700;}
+  .hist-growth.flat{color:var(--text-soft);font-weight:700;}
+  label{font-size:12.5px;font-weight:700;color:var(--violet-900);display:block;margin:14px 0 6px;}
+  label:first-child{margin-top:0;}
+  input[type=text], input[type=number], select{
+    width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--lilac-300);
+    font-size:14.5px;font-family:'Manrope',sans-serif;background:#fff;color:var(--text);
+  }
+  input:focus, select:focus{outline:2px solid var(--violet-500);}
+  .nivel-edit-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
+  .nivel-edit-row input[type=text]{flex:1.3;}
+  .nivel-edit-row input[type=number]{flex:1;}
+  .nivel-edit-row .rm{background:none;border:none;color:#C45B5B;font-size:18px;cursor:pointer;padding:4px 6px;}
+  .team-week{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--lilac-100);}
+  .team-week:last-child{border-bottom:none;}
+  .toggle{
+    width:46px;height:26px;border-radius:20px;background:var(--lilac-300);position:relative;cursor:pointer;border:none;flex-shrink:0;
+  }
+  .toggle .knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;}
+  .toggle.on{background:var(--good);}
+  .toggle.on .knob{left:23px;}
+  nav{
+    position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+    width:100%;max-width:480px;
+    background:#fff;border-top:1px solid var(--lilac-100);
+    display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+    box-shadow:0 -6px 20px rgba(91,62,142,0.10);
+    z-index:10;
+  }
+  .navbtn{
+    background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;
+    color:var(--text-soft);font-size:10.5px;font-weight:700;padding:4px 8px;cursor:pointer;font-family:'Manrope',sans-serif;
+  }
+  .navbtn svg{width:21px;height:21px;}
+  .navbtn.active{color:var(--violet-700);}
+  .navbtn.active svg{stroke:var(--violet-700);}
+  .fab{
+    position:fixed;left:50%;transform:translateX(calc(-50% + 184px));bottom:84px;
+    width:54px;height:54px;border-radius:50%;background:var(--violet-700);color:#fff;
+    border:none;font-size:26px;box-shadow:0 8px 20px rgba(91,62,142,0.4);cursor:pointer;z-index:11;
+    display:flex;align-items:center;justify-content:center;
+  }
+  @media (max-width:480px){.fab{transform:translateX(calc(-50% + 38vw));}}
+  .overlay{
+    position:fixed;inset:0;background:rgba(46,31,77,0.45);display:none;
+    align-items:center;justify-content:center;z-index:100;padding:20px;
+  }
+  .overlay.show{display:flex;}
+  .modal{
+    background:#fff;border-radius:22px;padding:24px 22px;width:100%;max-width:380px;
+    box-shadow:0 20px 50px rgba(46,31,77,0.35);text-align:center;
+    animation:pop .3s ease;
+  }
+  @keyframes pop{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
+  .modal.left{text-align:left;}
+  .modal h3{margin:0 0 10px;color:var(--violet-900);font-size:19px;}
+  .modal p{color:var(--text-soft);font-size:13.5px;line-height:1.5;}
+  .celebrate-icon{font-size:54px;margin-bottom:6px;animation:bounce 1s ease infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+  .modal-actions{margin-top:18px;display:flex;gap:10px;}
+  .modal-actions .btn{flex:1;}
+  .hide{display:none !important;}
+  .section-title{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--text-soft);text-transform:uppercase;margin:0 0 10px;}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" fill="none"><path d="M32 10c0 11-9 13-9 24s9 13 9 20c0-7 9-9 9-20s-9-13-9-24z" fill="#fff" opacity="0.95"/></svg>
+      <div>
+        <div class="brand-name">Team Raíces del Alma</div>
+        <div class="brand-sub">Seguimiento de ventas y crecimiento</div>
+      </div>
+    </div>
+    <div class="hello" id="helloMsg"></div>
+  </div>
+
+  <div class="banners" id="banners"></div>
+
+  <main id="main"></main>
+
+  <button class="fab" id="fabAdd" title="Registrar venta">+</button>
+
+  <nav>
+    <button class="navbtn" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Inicio</button>
+    <button class="navbtn" data-tab="niveles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l4 7 7 1-5 5 1 7-7-4-7 4 1-7-5-5 7-1z"/></svg>Niveles</button>
+    <button class="navbtn" data-tab="pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2"/></svg>Pedidos</button>
+    <button class="navbtn" data-tab="equipo" id="navEquipo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M15 15c2 0 5 1.5 5 5"/></svg>Equipo</button>
+    <button class="navbtn" data-tab="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h0a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h0a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v0a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>Ajustes</button>
+  </nav>
+</div>
+
+<div class="overlay" id="overlayOnboarding">
+  <div class="modal left">
+    <h3>¡Bienvenida! 🌱</h3>
+    <p>Antes de empezar, contanos un poco sobre tu emprendimiento.</p>
+    <label>Tu nombre</label>
+    <input type="text" id="ob_nombre" placeholder="Ej: Florencia">
+    <label>Nivel de alianza actual</label>
+    <select id="ob_nivel"></select>
+    <label>Meta de unidades vendidas para este mes</label>
+    <input type="number" id="ob_meta" min="0" placeholder="Ej: 30">
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="ob_guardar">Empezar</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlayVenta">
+  <div class="modal left">
+    <h3>Registrar venta</h3>
+    <label>Cantidad de productos vendidos</label>
+    <input type="number" id="venta_cant" min="1" value="1">
+    <div class="chip-row">
+      <button class="chip" data-add="1">+1</button>
+      <button class="chip" data-add="5">+5</button>
+      <button class="chip" data-add="10">+10</button>
+    </div>
+    <label>Nota (opcional)</label>
+    <input type="text" id="venta_nota" placeholder="Ej: Pedido de Marisa">
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="venta_cancel">Cancelar</button>
+      <button class="btn btn-primary" id="venta_guardar">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlayCelebrate">
+  <div class="modal">
+    <div class="celebrate-icon">🎉</div>
+    <h3 id="cel_title">¡Subiste de nivel!</h3>
+    <p id="cel_text"></p>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="cel_cerrar">¡Gracias!</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'traices_data_v1';
+const DEFAULT_NIVELES = [
+  {nombre:"Iniciante", meta:0},
+  {nombre:"Plata", meta:20},
+  {nombre:"Oro", meta:50},
+  {nombre:"Platino", meta:90},
+  {nombre:"Diamante", meta:150}
+];
+
+function monthKey(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function monthLabel(key){
+  const [y,m]=key.split('-').map(Number);
+  const nombres=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  return nombres[m-1]+' '+y;
+}
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+
+function loadData(){
+  let raw = localStorage.getItem(STORAGE_KEY);
+  if(raw){ try{ return JSON.parse(raw); }catch(e){} }
+  return null;
+}
+function saveData(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+let state = loadData() || {
+  onboarded:false,
+  perfil:{ nombre:'', nivelIndex:0 },
+  niveles: JSON.parse(JSON.stringify(DEFAULT_NIVELES)),
+  mesActual:{ etiqueta: monthKey(new Date()), ventas:0, registros:[] },
+  historial:[],
+  equipo:{ semanas:[] },
+  banners:{ dismissed:{} },
+  notifAsked:false
+};
+
+function platinoIndex(){
+  let idx = state.niveles.findIndex(n=>n.nombre.toLowerCase().includes('platino'));
+  return idx===-1? state.niveles.length : idx;
+}
+function esPlatinoOMas(){ return state.perfil.nivelIndex >= platinoIndex(); }
+
+function recalcularNivel(){
+  let ventas = state.mesActual.ventas;
+  let nuevoIndex = 0;
+  for(let i=0;i<state.niveles.length;i++){
+    if(ventas >= state.niveles[i].meta) nuevoIndex = i;
+  }
+  if(nuevoIndex > state.perfil.nivelIndex){
+    const nombreNuevo = state.niveles[nuevoIndex].nombre;
+    state.perfil.nivelIndex = nuevoIndex;
+    saveData();
+    mostrarCelebracion(nombreNuevo);
+  } else {
+    state.perfil.nivelIndex = Math.max(state.perfil.nivelIndex, nuevoIndex);
+  }
+}
+
+function archivarMesSiCorresponde(){
+  const claveActual = monthKey(new Date());
+  if(state.mesActual.etiqueta !== claveActual){
+    state.historial.unshift({
+      etiqueta: state.mesActual.etiqueta,
+      ventas: state.mesActual.ventas,
+      nivel: state.niveles[state.perfil.nivelIndex]?.nombre || ''
+    });
+    state.mesActual = { etiqueta: claveActual, ventas:0, registros:[] };
+    saveData();
+  }
+}
+
+function mostrarCelebracion(nombreNivel){
+  document.getElementById('cel_title').textContent = '¡Subiste a nivel '+nombreNivel+'! 🎉';
+  document.getElementById('cel_text').textContent = 'Tu esfuerzo este mes te llevó al siguiente escalón de Raíces del Alma. ¡Seguí así!';
+  document.getElementById('overlayCelebrate').classList.add('show');
+}
+document.getElementById('cel_cerrar').onclick = ()=> document.getElementById('overlayCelebrate').classList.remove('show');
+
+function esLunes(){ return new Date().getDay() === 1; }
+
+function renderBanners(){
+  const cont = document.getElementById('banners');
+  cont.innerHTML = '';
+  const hoy = todayStr();
+  if(esLunes()){
+    if(state.banners.dismissed['pedido_'+hoy] !== true){
+      cont.appendChild(crearBanner('alert','📦','Cierre de pedido','Hoy es lunes: recordá pasar tu pedido antes del cierre.', 'pedido_'+hoy));
+    }
+    if(esPlatinoOMas() && state.banners.dismissed['equipo_'+hoy] !== true){
+      cont.appendChild(crearBanner('team','👥','Consolidar equipo','Como Alianza Platino+, recordá consolidar hoy los pedidos de tu equipo.', 'equipo_'+hoy));
+    }
+  }
+  if('Notification' in window && Notification.permission === 'granted' && esLunes()){
+    if(state.banners.dismissed['notif_'+hoy] !== 'sent'){
+      try{
+        new Notification('Team Raíces del Alma', { body: esPlatinoOMas() ? 'Recordá pasar tu pedido y consolidar el de tu equipo 🌱' : 'Recordá pasar tu pedido antes del cierre 🌱' });
+      }catch(e){}
+      state.banners.dismissed['notif_'+hoy] = 'sent';
+      saveData();
+    }
+  }
+}
+function crearBanner(tipo, icono, titulo, texto, key){
+  const div = document.createElement('div');
+  div.className = 'banner '+tipo;
+  div.innerHTML = `<div class="banner-icon">${icono}</div><div class="banner-text"><strong>${titulo}</strong>${texto}</div><button class="banner-close">✕</button>`;
+  div.querySelector('.banner-close').onclick = ()=>{ state.banners.dismissed[key]=true; saveData(); div.remove(); };
+  return div;
+}
+
+let activeTab = 'inicio';
+function setTab(tab){
+  if(tab==='equipo' && !esPlatinoOMas()) tab='inicio';
+  activeTab = tab;
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  renderMain();
+}
+document.querySelectorAll('.navbtn').forEach(b=> b.onclick = ()=> setTab(b.dataset.tab));
+
+function renderMain(){
+  document.getElementById('navEquipo').classList.toggle('hide', !esPlatinoOMas());
+  const main = document.getElementById('main');
+  if(activeTab==='inicio') main.innerHTML = vistaInicio();
+  if(activeTab==='niveles') main.innerHTML = vistaNiveles();
+  if(activeTab==='pedidos') main.innerHTML = vistaPedidos();
+  if(activeTab==='equipo') main.innerHTML = vistaEquipo();
+  if(activeTab==='ajustes') main.innerHTML = vistaAjustes();
+  bindMainEvents();
+  document.getElementById('helloMsg').innerHTML = 'Hola, <b>'+(state.perfil.nombre||'emprendedora')+'</b> · '+monthLabel(state.mesActual.etiqueta);
+}
+
+function vistaInicio(){
+  const nivelActual = state.niveles[state.perfil.nivelIndex];
+  const siguiente = state.niveles[state.perfil.nivelIndex+1];
+  const ventas = state.mesActual.ventas;
+  const pct = siguiente ? Math.min(100, Math.round((ventas/siguiente.meta)*100)) : 100;
+  const faltan = siguiente ? Math.max(0, siguiente.meta-ventas) : 0;
+
+  let comparacion = '';
+  if(state.historial.length){
+    const prev = state.historial[0];
+    const diff = ventas - prev.ventas;
+    const cls = diff>0?'up':(diff<0?'down':'flat');
+    const signo = diff>0?'+':'';
+    comparacion = `<div class="progress-foot"><span>Mes anterior: ${prev.ventas} u.</span><span class="hist-growth ${cls}">${signo}${diff} u.</span></div>`;
+  }
+
+  return `
+    <div class="card">
+      <div class="section-title">Progreso del mes</div>
+      <div class="progress-row">
+        <div class="progress-num">${ventas}</div>
+        <div class="progress-label">unidades vendidas</div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <div class="progress-foot">
+        <span>Nivel actual: <strong>${nivelActual?.nombre}</strong></span>
+        <span>${siguiente ? 'Faltan '+faltan+' u. para '+siguiente.nombre : 'Nivel máximo 🏆'}</span>
+      </div>
+      ${comparacion}
+    </div>
+
+    <div class="card">
+      <div class="section-title">Camino de alianza</div>
+      <div class="level-path">
+        ${state.niveles.map((n,i)=>{
+          const cls = i< state.perfil.nivelIndex ? 'done' : (i===state.perfil.nivelIndex?'current':'');
+          return `<div class="lvl-node ${cls}">
+            <div class="lvl-dot"></div>
+            <div class="lvl-info"><div class="lvl-name">${n.nombre}</div><div class="lvl-meta">${n.meta} u./mes</div></div>
+            ${i===state.perfil.nivelIndex?'<div class="lvl-tag">Estás aquí</div>':''}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Historial de meses</div>
+      ${state.historial.length===0?'<p class="muted">Todavía no cerraste ningún mes. Tu historial va a aparecer acá apenas comience un nuevo mes.</p>':
+        state.historial.slice(0,6).map((h,i)=>{
+          const next = state.historial[i+1];
+          const diff = next ? h.ventas-next.ventas : null;
+          const cls = diff>0?'up':(diff<0?'down':'flat');
+          return `<div class="hist-row"><span class="hist-month">${monthLabel(h.etiqueta)}</span><span>${h.ventas} u. · ${h.nivel}</span>${diff!==null?`<span class="hist-growth ${cls}">${diff>0?'+':''}${diff}</span>`:''}</div>`;
+        }).join('')}
+    </div>
+  `;
+}
+
+function vistaNiveles(){
+  return `
+    <div class="card">
+      <div class="section-title">Editar niveles de alianza</div>
+      <p class="muted">Ajustá el nombre y la meta mensual (en unidades vendidas) de cada nivel de tu plan empresarial.</p>
+      <div id="nivelesEditor">
+        ${state.niveles.map((n,i)=>`
+          <div class="nivel-edit-row" data-idx="${i}">
+            <input type="text" class="niv-nombre" value="${n.nombre}">
+            <input type="number" class="niv-meta" min="0" value="${n.meta}">
+            ${state.niveles.length>1?'<button class="rm" title="Quitar nivel">✕</button>':''}
+          </div>`).join('')}
+      </div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-soft" id="agregarNivel">+ Agregar nivel</button>
+        <button class="btn btn-primary" id="guardarNiveles">Guardar</button>
+      </div>
+    </div>
+  `;
+}
+
+function vistaPedidos(){
+  const semanasPedido = generarUltimasSemanas(6);
+  return `
+    <div class="card">
+      <div class="section-title">Cierre de pedidos</div>
+      <p class="muted">Los días <strong>lunes</strong> son el cierre de pedido del mes. La app te avisa automáticamente cada lunes al abrirla.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-block" id="activarNotifPedido">Activar aviso en el celular</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">Próximos lunes</div>
+      ${semanasPedido.map(s=>`<div class="hist-row"><span>${s}</span><span class="muted">Cierre de pedido</span></div>`).join('')}
+    </div>
+  `;
+}
+
+function generarUltimasSemanas(n){
+  const res=[]; let d=new Date();
+  while(d.getDay()!==1){ d.setDate(d.getDate()+1); }
+  for(let i=0;i<n;i++){
+    res.push(d.toLocaleDateString('es-AR',{day:'2-digit',month:'long'}));
+    d.setDate(d.getDate()+7);
+  }
+  return res;
+}
+
+function vistaEquipo(){
+  if(!esPlatinoOMas()){
+    return `<div class="card"><h2>Equipo</h2><p class="muted">Esta sección se habilita a partir del nivel <strong>Platino</strong>, cuando además de tu pedido también consolidás los pedidos de tu equipo cada lunes.</p></div>`;
+  }
+  const semanas = generarUltimasSemanas(6);
+  if(state.equipo.semanas.length===0){
+    state.equipo.semanas = semanas.map(s=>({ etiqueta:s, consolidado:false }));
+    saveData();
+  } else {
+    semanas.forEach(s=>{ if(!state.equipo.semanas.find(e=>e.etiqueta===s)) state.equipo.semanas.push({etiqueta:s, consolidado:false}); });
+  }
+  return `
+    <div class="card">
+      <div class="section-title">Consolidación semanal de equipo</div>
+      <p class="muted">Como Alianza Platino, cada lunes también consolidás los pedidos de tu equipo. Marcá cuando lo hayas hecho.</p>
+      ${state.equipo.semanas.slice(0,6).map((s,i)=>`
+        <div class="team-week">
+          <span>${s.etiqueta}</span>
+          <button class="toggle ${s.consolidado?'on':''}" data-week="${s.etiqueta}"><span class="knob"></span></button>
+        </div>`).join('')}
+    </div>
+  `;
+}
+
+function vistaAjustes(){
+  return `
+    <div class="card">
+      <div class="section-title">Tu perfil</div>
+      <label>Nombre</label>
+      <input type="text" id="aj_nombre" value="${state.perfil.nombre}">
+      <button class="btn btn-primary btn-block" style="margin-top:14px;" id="aj_guardar_nombre">Guardar</button>
+    </div>
+    <div class="card">
+      <div class="section-title">Notificaciones</div>
+      <p class="muted">Activá los avisos del celular para recibir el recordatorio de pedido (y de equipo, si sos Platino+) cada lunes que abras la app.</p>
+      <button class="btn btn-soft btn-block" id="aj_activar_notif">Activar notificaciones</button>
+    </div>
+    <div class="card">
+      <div class="section-title">Respaldo de datos</div>
+      <p class="muted">Esta app guarda tus datos en este celular. Exportá una copia para no perderla si cambiás de equipo.</p>
+      <div class="btn-row">
+        <button class="btn btn-outline" id="aj_exportar">Exportar</button>
+        <button class="btn btn-outline" id="aj_importar">Importar</button>
+      </div>
+      <input type="file" id="aj_importar_file" class="hide" accept="application/json">
+    </div>
+    <div class="card">
+      <div class="section-title">Reiniciar mes actual</div>
+      <p class="muted">Borra el conteo de ventas del mes en curso (no afecta tu historial).</p>
+      <button class="btn btn-outline btn-block" id="aj_reset_mes">Reiniciar ventas del mes</button>
+    </div>
+  `;
+}
+
+function bindMainEvents(){
+  if(activeTab==='niveles'){
+    document.getElementById('agregarNivel').onclick = ()=>{
+      state.niveles.push({nombre:'Nuevo nivel', meta:0});
+      renderMain();
+    };
+    document.getElementById('guardarNiveles').onclick = ()=>{
+      const rows = document.querySelectorAll('.nivel-edit-row');
+      const nuevos = [];
+      rows.forEach(r=>{
+        nuevos.push({ nombre: r.querySelector('.niv-nombre').value.trim()||'Nivel', meta: Number(r.querySelector('.niv-meta').value)||0 });
+      });
+      nuevos.sort((a,b)=>a.meta-b.meta);
+      state.niveles = nuevos;
+      recalcularNivel();
+      saveData();
+      renderMain();
+      renderBanners();
+    };
+    document.querySelectorAll('.nivel-edit-row .rm').forEach((btn,i)=>{
+      btn.onclick = ()=>{ state.niveles.splice(i,1); renderMain(); };
+    });
+  }
+  if(activeTab==='pedidos'){
+    document.getElementById('activarNotifPedido').onclick = pedirPermisoNotif;
+  }
+  if(activeTab==='equipo'){
+    document.querySelectorAll('.toggle').forEach(t=>{
+      t.onclick = ()=>{
+        const week = t.dataset.week;
+        const item = state.equipo.semanas.find(s=>s.etiqueta===week);
+        item.consolidado = !item.consolidado;
+        saveData();
+        renderMain();
+      };
+    });
+  }
+  if(activeTab==='ajustes'){
+    document.getElementById('aj_guardar_nombre').onclick = ()=>{
+      state.perfil.nombre = document.getElementById('aj_nombre').value.trim();
+      saveData(); renderMain();
+    };
+    document.getElementById('aj_activar_notif').onclick = pedirPermisoNotif;
+    document.getElementById('aj_exportar').onclick = ()=>{
+      const blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href=url; a.download='raices-del-alma-backup.json'; a.click();
+      URL.revokeObjectURL(url);
+    };
+    document.getElementById('aj_importar').onclick = ()=> document.getElementById('aj_importar_file').click();
+    document.getElementById('aj_importar_file').onchange = (e)=>{
+      const file = e.target.files[0]; if(!file) return;
+      const reader = new FileReader();
+      reader.onload = ()=>{
+        try{
+          const data = JSON.parse(reader.result);
+          state = data; saveData(); renderBanners(); renderMain();
+          alert('Datos importados correctamente.');
+        }catch(err){ alert('El archivo no es válido.'); }
+      };
+      reader.readAsText(file);
+    };
+    document.getElementById('aj_reset_mes').onclick = ()=>{
+      if(confirm('¿Reiniciar las ventas del mes actual?')){
+        state.mesActual.ventas = 0; state.mesActual.registros = [];
+        state.perfil.nivelIndex = 0;
+        saveData(); renderMain();
+      }
+    };
+  }
+}
+
+function pedirPermisoNotif(){
+  if(!('Notification' in window)){ alert('Tu navegador no soporta notificaciones.'); return; }
+  Notification.requestPermission().then(p=>{
+    if(p==='granted'){ alert('¡Listo! Vas a recibir el aviso los lunes al abrir la app.'); }
+    else { alert('No se activaron las notificaciones. Podés intentarlo de nuevo cuando quieras.'); }
+  });
+}
+
+const ovVenta = document.getElementById('overlayVenta');
+document.getElementById('fabAdd').onclick = ()=>{
+  document.getElementById('venta_cant').value = 1;
+  document.getElementById('venta_nota').value = '';
+  ovVenta.classList.add('show');
+};
+document.getElementById('venta_cancel').onclick = ()=> ovVenta.classList.remove('show');
+document.querySelectorAll('#overlayVenta .chip').forEach(c=>{
+  c.onclick = ()=>{ document.getElementById('venta_cant').value = c.dataset.add; };
+});
+document.getElementById('venta_guardar').onclick = ()=>{
+  const cant = Number(document.getElementById('venta_cant').value)||0;
+  if(cant<=0){ alert('Ingresá una cantidad válida.'); return; }
+  const nota = document.getElementById('venta_nota').value.trim();
+  state.mesActual.ventas += cant;
+  state.mesActual.registros.push({ fecha: todayStr(), cantidad: cant, nota });
+  saveData();
+  recalcularNivel();
+  ovVenta.classList.remove('show');
+  renderMain();
+};
+
+function initOnboardingSelect(){
+  const sel = document.getElementById('ob_nivel');
+  sel.innerHTML = state.niveles.map((n,i)=>`<option value="${i}">${n.nombre}</option>`).join('');
+}
+if(!state.onboarded){
+  initOnboardingSelect();
+  document.getElementById('overlayOnboarding').classList.add('show');
+}
+document.getElementById('ob_guardar').onclick = ()=>{
+  state.perfil.nombre = document.getElementById('ob_nombre').value.trim() || 'emprendedora';
+  state.perfil.nivelIndex = Number(document.getElementById('ob_nivel').value)||0;
+  const meta = Number(document.getElementById('ob_meta').value)||0;
+  state.onboarded = true;
+  saveData();
+  document.getElementById('overlayOnboarding').classList.remove('show');
+  arrancarApp();
+};
+
+function arrancarApp(){
+  archivarMesSiCorresponde();
+  recalcularNivel();
+  renderBanners();
+  setTab('inicio');
+}
+if(state.onboarded){ arrancarApp(); }
+</script>
+</body>
+</html>
